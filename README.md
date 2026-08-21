@@ -149,6 +149,7 @@ The current project follows a similar transfer-learning framework while shifting
 4. Tan, M., & Le, Q. (2019). EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks. *ICML*.
 5. Multi-Class Brain Tumor Classification Using Advanced Deep Learning Models: A Comparative Study. arXiv:2606.18682.
 6. Lightweight Transfer Learning Models for Multi-Class Brain Tumor Classification: Glioma, Meningioma, Pituitary Tumors, and No Tumor MRI Screening. *Journal of Imaging Informatics in Medicine* (2025).
+7. 
 
 https://arxiv.org/pdf/1411.1792
 https://arxiv.org/pdf/2509.05490
