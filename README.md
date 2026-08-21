@@ -12,7 +12,7 @@ This project examines a commonly used two-stage transfer learning approach for b
 
 ## 2. Dataset
 
-Brain Tumor MRI Dataset from Kaggle, containing a clean and combined collection of brain images.
+Brain Tumor MRI Dataset from Kaggle, containing a clean and combined collection of brain images [3].
 
 **Classes:**
 - Glioma
@@ -109,7 +109,7 @@ Most of the model's difficulty was concentrated in distinguishing glioma from me
 
 One possible explanation for the observed trade-off is that the small fine-tuning learning rate allowed the upper EfficientNet layers to adjust the decision boundary between glioma and meningioma. However, the limited amount of fine-tuning may not have been sufficient to optimize this boundary equally for both classes. Consequently, the model became more sensitive to glioma features while losing some of its previous ability to identify meningioma correctly.
 
-The glioma-meningioma confusion is also reported in the medical imaging literature. Gliomas may occasionally display imaging characteristics commonly associated with meningiomas, including features such as the dural tail sign, CSF cleft sign, or broad dural contact. These similarities can create ambiguity even during expert radiological interpretation.
+The glioma-meningioma confusion is also reported in the medical imaging literature [6]. Gliomas may occasionally display imaging characteristics commonly associated with meningiomas, including features such as the dural tail sign, CSF cleft sign, or broad dural contact [1]. These similarities can create ambiguity even during expert radiological interpretation.
 
 Several published deep learning studies using the same four-class classification setting have reported similar difficulties with meningioma classification. Comparative studies have also found EfficientNetB0 to perform competitively in handling this confusion compared with architectures such as VGG16, VGG19, DenseNet121, and conventional CNN models.
 
