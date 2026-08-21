@@ -137,7 +137,7 @@ Future extensions of this project could include:
 
 ## 8. Related Work
 
-This project continues earlier research involving transfer learning for Alzheimer's disease classification using MRI scans from the ADNI dataset. That work, comparing VGG19, InceptionV3, and ResNet50, was published in the IEEE ICIEV/icIVPR 2020 conference proceedings.
+This project continues earlier research involving transfer learning for Alzheimer's disease classification using MRI scans from the ADNI dataset. That work, comparing VGG19, InceptionV3, and ResNet50, was published in the IEEE ICIEV/icIVPR 2020 conference proceedings [7].
 
 The current project follows a similar transfer-learning framework while shifting to a newer neural network architecture and a different clinical imaging task.
 
