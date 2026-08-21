@@ -92,10 +92,10 @@ Overall accuracy changed only slightly after fine-tuning. The frozen model achie
 ### 4.3 Confusion Matrices
 
 **Phase 1 — Frozen Base**
-![Phase 1 Confusion Matrix](images/confusion_matrix.png)
+![Phase 1 Confusion Matrix](/confusion_matrix.png)
 
 **Phase 2 — Fine-tuned**
-![Phase 2 Confusion Matrix](images/confusion_matrix_v2.png)
+![Phase 2 Confusion Matrix](/confusion_matrix_v2.png)
 
 ## 5. Findings
 
