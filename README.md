@@ -12,7 +12,7 @@ This project examines a commonly used two-stage transfer learning approach for b
 
 ## 2. Dataset
 
-Brain Tumor MRI Dataset from Kaggle, containing a clean and combined collection of brain images.
+Brain Tumor MRI Dataset from Kaggle, containing a clean and combined collection of brain images [3].
 
 **Classes:**
 - Glioma
@@ -26,7 +26,7 @@ The original training folder was divided into training and validation sets using
 
 ### 3.1 Model Architecture
 
-The model uses EfficientNetB0, pretrained on ImageNet, as its feature extraction backbone. The original ImageNet classification layer was removed by setting `include_top=False`.
+The model uses EfficientNetB0 [4], pretrained on ImageNet, as its feature extraction backbone. The original ImageNet classification layer was removed by setting `include_top=False`.
 
 A new classification head was added on top:
 - GlobalAveragePooling2D
@@ -68,7 +68,9 @@ In this phase, the top 20 layers of EfficientNetB0 were unfrozen. This increased
 
 The purpose of this stage was to allow higher-level pretrained features to gradually adapt to MRI-specific visual patterns while minimizing the risk of damaging useful features learned from ImageNet.
 
-This staged approach is supported by prior work on transfer learning. Yosinski et al. (2014) demonstrated that lower layers of pretrained neural networks tend to learn general visual features that transfer well across tasks, while higher layers become increasingly task-specific. Dobrzycki et al. (2025) showed that selective freezing and fine-tuning can provide an effective and computationally efficient alternative to either freezing the entire model or retraining all layers.
+This staged approach is supported by prior work on transfer learning. Yosinski et al. [1] demonstrated that lower layers of pretrained neural networks tend to learn general visual features that transfer well across tasks, while higher layers become increasingly task-specific. Dobrzycki et al. [2] showed that selective freezing and fine-tuning can provide an effective and computationally efficient alternative to either freezing the entire model or retraining all layers.
+
+This approach is also consistent with guidance from a systematic literature review of 121 medical imaging transfer learning studies, which recommends first training only the final classification layers with the pretrained backbone frozen, then, if performance needs refinement, incrementally unfreezing convolutional layers from top to bottom using a low learning rate [8]. A separate empirical comparison of eight fine-tuning strategies across medical imaging domains (including MRI) found that combining an initial frozen-backbone training stage with subsequent fine-tuning produced meaningful improvements in the majority of tested cases [9].
 
 ## 4. Results
 
@@ -76,18 +78,19 @@ This staged approach is supported by prior work on transfer learning. Yosinski e
 
 | Metric | Phase 1 (frozen base) | Phase 2 (fine-tuned) |
 |---|---|---|
-| Test accuracy | 86.9% | 85.9% |
+| Test accuracy | 87.3% | 85.0% |
+| Test loss | 0.4091 | — |
 
-Overall accuracy changed only slightly after fine-tuning. The frozen model achieved 86.9%, while the partially fine-tuned model achieved 85.9%. However, examining class-level performance reveals a more interesting change in model behavior.
+Overall accuracy changed only slightly after fine-tuning. The frozen model achieved 87.3%, while the partially fine-tuned model achieved 85.0%. However, examining class-level performance reveals a more interesting change in model behavior.
 
 ### 4.2 Per-Class Recall
 
 | Class | Phase 1 Recall | Phase 2 Recall |
 |---|---|---|
-| Glioma | 61.0% | 69.5% |
-| Meningioma | 88.0% | 76.3% |
-| No tumor | 99.5% | 99.75% |
-| Pituitary | 99.0% | 98.25% |
+| Glioma | 68.5% (274/400) | 70.0% (280/400) |
+| Meningioma | 82.5% (330/400) | 74.0% (297/400) |
+| No tumor | 99.75% (399/400) | 99.0% (398/400) |
+| Pituitary | 98.5% (394/400) | 98.0% (392/400) |
 
 ### 4.3 Confusion Matrices
 
@@ -101,17 +104,17 @@ Overall accuracy changed only slightly after fine-tuning. The frozen model achie
 
 The main finding from this experiment was that fine-tuning did not improve every class equally. It altered the distribution of classification errors rather than reducing them uniformly.
 
-The most notable improvement occurred for glioma, with recall increasing from 61.0% to 69.5%. At the same time, meningioma recall decreased considerably, from 88.0% to 76.3%. As a result, the overall test accuracy remained nearly unchanged, decreasing slightly from 86.9% to 85.9%.
+The most notable improvement occurred for glioma, with recall increasing from 68.5% to 70.0%. At the same time, meningioma recall decreased considerably, from 82.5% to 74.0%. As a result, the overall test accuracy declined slightly, from 87.3% to 85.0%.
 
-The no-tumor and pituitary tumor classes remained highly stable, with recall above approximately 98% in both training phases. This suggests that these two categories contain sufficiently distinct visual characteristics for EfficientNetB0's pretrained features to separate them effectively, even without extensive fine-tuning.
+The no-tumor and pituitary tumor classes remained highly stable, with recall at or above approximately 98% in both training phases. This suggests that these two categories contain sufficiently distinct visual characteristics for EfficientNetB0's pretrained features to separate them effectively, even without extensive fine-tuning.
 
 Most of the model's difficulty was concentrated in distinguishing glioma from meningioma. These tumor types can share similar appearances in certain images and viewing orientations, making their separation more challenging than distinguishing tumor from healthy scans or from pituitary tumors.
 
 One possible explanation for the observed trade-off is that the small fine-tuning learning rate allowed the upper EfficientNet layers to adjust the decision boundary between glioma and meningioma. However, the limited amount of fine-tuning may not have been sufficient to optimize this boundary equally for both classes. Consequently, the model became more sensitive to glioma features while losing some of its previous ability to identify meningioma correctly.
 
-The glioma-meningioma confusion is also reported in the medical imaging literature. Gliomas may occasionally display imaging characteristics commonly associated with meningiomas, including features such as the dural tail sign, CSF cleft sign, or broad dural contact. These similarities can create ambiguity even during expert radiological interpretation.
+The glioma-meningioma confusion is also reported in the medical imaging literature [6]. Gliomas may occasionally display imaging characteristics commonly associated with meningiomas, including features such as the dural tail sign, CSF cleft sign, or broad dural contact [6]. These similarities can create ambiguity even during expert radiological interpretation.
 
-Several published deep learning studies using the same four-class classification setting have reported similar difficulties with meningioma classification. Comparative studies have also found EfficientNetB0 to perform competitively in handling this confusion compared with architectures such as VGG16, VGG19, DenseNet121, and conventional CNN models.
+Several published deep learning studies using the same four-class classification setting have reported similar difficulties with meningioma classification [5, 6]. Comparative studies have also found EfficientNetB0 to perform competitively in handling this confusion compared with architectures such as VGG16, VGG19, DenseNet121, and conventional CNN models [5, 6].
 
 From a practical medical perspective, the change in error distribution may matter more than the small change in overall accuracy. Missing a glioma entirely may have different consequences than confusing glioma with another tumor type, when both predictions still indicate that a tumor is present.
 
@@ -125,6 +128,7 @@ Several limitations remain in the current experiment.
 - Fine-tuning was limited to the upper 20 layers of EfficientNetB0 and used a conservative learning rate. Different fine-tuning depths or learning rate schedules may produce different results.
 - The model was evaluated only on the held-out test portion of the same dataset. No independent external dataset from another hospital, scanner, or imaging protocol was used.
 - Misclassified images were not systematically inspected. Visual analysis or interpretability methods could help determine whether the model's mistakes occur on genuinely ambiguous scans or result from irrelevant visual cues.
+- Phase 1's per-class recall figures were derived from the confusion matrix rather than a printed classification report; a report was generated directly for Phase 2 only.
 
 ## 7. Future Work
 
@@ -137,7 +141,7 @@ Future extensions of this project could include:
 
 ## 8. Related Work
 
-This project continues earlier research involving transfer learning for Alzheimer's disease classification using MRI scans from the ADNI dataset. That work, comparing VGG19, InceptionV3, and ResNet50, was published in the IEEE ICIEV/icIVPR 2020 conference proceedings.
+This project continues earlier research involving transfer learning for Alzheimer's disease classification using MRI scans from the ADNI dataset. That work, comparing VGG19, InceptionV3, and ResNet50, was published in the IEEE ICIEV/icIVPR 2020 conference proceedings [7].
 
 The current project follows a similar transfer-learning framework while shifting to a newer neural network architecture and a different clinical imaging task.
 
@@ -149,6 +153,9 @@ The current project follows a similar transfer-learning framework while shifting
 4. Tan, M., & Le, Q. (2019). EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks. *ICML*.
 5. Multi-Class Brain Tumor Classification Using Advanced Deep Learning Models: A Comparative Study. arXiv:2606.18682.
 6. Lightweight Transfer Learning Models for Multi-Class Brain Tumor Classification: Glioma, Meningioma, Pituitary Tumors, and No Tumor MRI Screening. *Journal of Imaging Informatics in Medicine* (2025).
+7. [Author name(s)]. (2020). [Exact paper title]. *IEEE ICIEV/icIVPR 2020*, doc. 9306649.
+8. Transfer learning for medical image classification: a literature review. *BMC Medical Imaging*, 22 (2022).
+9. Comparison of fine-tuning strategies for transfer learning in medical image classification. arXiv:2406.10050 (2024).
 
 https://arxiv.org/pdf/1411.1792
 https://arxiv.org/pdf/2509.05490
