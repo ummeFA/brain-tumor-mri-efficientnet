@@ -26,7 +26,7 @@ The original training folder was divided into training and validation sets using
 
 ### 3.1 Model Architecture
 
-The model uses EfficientNetB0, pretrained on ImageNet, as its feature extraction backbone. The original ImageNet classification layer was removed by setting `include_top=False`.
+The model uses EfficientNetB0 [4], pretrained on ImageNet, as its feature extraction backbone. The original ImageNet classification layer was removed by setting `include_top=False`.
 
 A new classification head was added on top:
 - GlobalAveragePooling2D
@@ -68,7 +68,7 @@ In this phase, the top 20 layers of EfficientNetB0 were unfrozen. This increased
 
 The purpose of this stage was to allow higher-level pretrained features to gradually adapt to MRI-specific visual patterns while minimizing the risk of damaging useful features learned from ImageNet.
 
-This staged approach is supported by prior work on transfer learning. Yosinski et al. (2014) demonstrated that lower layers of pretrained neural networks tend to learn general visual features that transfer well across tasks, while higher layers become increasingly task-specific. Dobrzycki et al. (2025) showed that selective freezing and fine-tuning can provide an effective and computationally efficient alternative to either freezing the entire model or retraining all layers.
+This staged approach is supported by prior work on transfer learning. Yosinski et al.[1] demonstrated that lower layers of pretrained neural networks tend to learn general visual features that transfer well across tasks, while higher layers become increasingly task-specific. Dobrzycki et al. [2] showed that selective freezing and fine-tuning can provide an effective and computationally efficient alternative to either freezing the entire model or retraining all layers.
 
 ## 4. Results
 
@@ -109,9 +109,9 @@ Most of the model's difficulty was concentrated in distinguishing glioma from me
 
 One possible explanation for the observed trade-off is that the small fine-tuning learning rate allowed the upper EfficientNet layers to adjust the decision boundary between glioma and meningioma. However, the limited amount of fine-tuning may not have been sufficient to optimize this boundary equally for both classes. Consequently, the model became more sensitive to glioma features while losing some of its previous ability to identify meningioma correctly.
 
-The glioma-meningioma confusion is also reported in the medical imaging literature [6]. Gliomas may occasionally display imaging characteristics commonly associated with meningiomas, including features such as the dural tail sign, CSF cleft sign, or broad dural contact [1]. These similarities can create ambiguity even during expert radiological interpretation.
+The glioma-meningioma confusion is also reported in the medical imaging literature [6]. Gliomas may occasionally display imaging characteristics commonly associated with meningiomas, including features such as the dural tail sign, CSF cleft sign, or broad dural contact [6]. These similarities can create ambiguity even during expert radiological interpretation.
 
-Several published deep learning studies using the same four-class classification setting have reported similar difficulties with meningioma classification. Comparative studies have also found EfficientNetB0 to perform competitively in handling this confusion compared with architectures such as VGG16, VGG19, DenseNet121, and conventional CNN models.
+Several published deep learning studies using the same four-class classification setting have reported similar difficulties with meningioma classification[5, 6]. Comparative studies have also found EfficientNetB0 to perform competitively in handling this confusion compared with architectures such as VGG16, VGG19, DenseNet121, and conventional CNN models[5, 6].
 
 From a practical medical perspective, the change in error distribution may matter more than the small change in overall accuracy. Missing a glioma entirely may have different consequences than confusing glioma with another tumor type, when both predictions still indicate that a tumor is present.
 
