@@ -95,10 +95,10 @@ Overall accuracy changed only slightly after fine-tuning. The frozen model achie
 ### 4.3 Confusion Matrices
 
 **Phase 1 — Frozen Base**
-![Phase 1 Confusion Matrix](/confusion_matrix.png)
+![Phase 1 Confusion Matrix](images/confusion_matrix.png)
 
 **Phase 2 — Fine-tuned**
-![Phase 2 Confusion Matrix](/confusion_matrix_v2.png)
+![Phase 2 Confusion Matrix](images/confusion_matrix_v2.png)
 
 ## 5. Findings
 
@@ -153,7 +153,7 @@ The current project follows a similar transfer-learning framework while shifting
 4. Tan, M., & Le, Q. (2019). EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks. *ICML*.
 5. Multi-Class Brain Tumor Classification Using Advanced Deep Learning Models: A Comparative Study. arXiv:2606.18682.
 6. Lightweight Transfer Learning Models for Multi-Class Brain Tumor Classification: Glioma, Meningioma, Pituitary Tumors, and No Tumor MRI Screening. *Journal of Imaging Informatics in Medicine* (2025).
-7. [Author name(s)]. (2020). [Exact paper title]. *IEEE ICIEV/icIVPR 2020*, doc. 9306649.
+7. Abed, M. T., Fatema, U., Nabil, S. A., Alam, M. A., & Reza, M. T. (2020). Alzheimer's Disease Prediction Using Convolutional Neural Network Models Leveraging Pre-existing Architecture and Transfer Learning. *2020 Joint 9th International Conference on Informatics, Electronics & Vision (ICIEV) and 2020 4th International Conference on Imaging, Vision & Pattern Recognition (icIVPR)*. IEEE.
 8. Transfer learning for medical image classification: a literature review. *BMC Medical Imaging*, 22 (2022).
 9. Comparison of fine-tuning strategies for transfer learning in medical image classification. arXiv:2406.10050 (2024).
 
