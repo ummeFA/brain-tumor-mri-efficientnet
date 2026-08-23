@@ -78,10 +78,10 @@ This approach is also consistent with guidance from a systematic literature revi
 
 | Metric | Phase 1 (frozen base) | Phase 2 (fine-tuned) |
 |---|---|---|
-| Test accuracy | 87.3% | 85.0% |
-| Test loss | 0.4091 | — |
+| Test accuracy | 87.3% | 85.4% |
+| Test loss | 0.4091 | 0.5057 |
 
-Overall accuracy changed only slightly after fine-tuning. The frozen model achieved 87.3%, while the partially fine-tuned model achieved 85.0%. However, examining class-level performance reveals a more interesting change in model behavior.
+Overall accuracy changed only slightly after fine-tuning. The frozen model achieved 87.3%, while the partially fine-tuned model achieved 85.4%. However, examining class-level performance reveals a more interesting change in model behavior.
 
 ### 4.2 Per-Class Recall
 
@@ -104,7 +104,7 @@ Overall accuracy changed only slightly after fine-tuning. The frozen model achie
 
 The main finding from this experiment was that fine-tuning did not improve every class equally. It altered the distribution of classification errors rather than reducing them uniformly.
 
-The most notable improvement occurred for glioma, with recall increasing from 68.5% to 70.0%. At the same time, meningioma recall decreased considerably, from 82.5% to 74.0%. As a result, the overall test accuracy declined slightly, from 87.3% to 85.0%.
+The most notable improvement occurred for glioma, with recall increasing from 68.5% to 70.0%. At the same time, meningioma recall decreased considerably, from 82.5% to 74.0%. As a result, the overall test accuracy declined slightly, from 87.3% to 85.4%.
 
 The no-tumor and pituitary tumor classes remained highly stable, with recall at or above approximately 98% in both training phases. This suggests that these two categories contain sufficiently distinct visual characteristics for EfficientNetB0's pretrained features to separate them effectively, even without extensive fine-tuning.
 
@@ -156,6 +156,3 @@ The current project follows a similar transfer-learning framework while shifting
 7. Abed, M. T., Fatema, U., Nabil, S. A., Alam, M. A., & Reza, M. T. (2020). Alzheimer's Disease Prediction Using Convolutional Neural Network Models Leveraging Pre-existing Architecture and Transfer Learning. *2020 Joint 9th International Conference on Informatics, Electronics & Vision (ICIEV) and 2020 4th International Conference on Imaging, Vision & Pattern Recognition (icIVPR)*. IEEE.
 8. Transfer learning for medical image classification: a literature review. *BMC Medical Imaging*, 22 (2022).
 9. Comparison of fine-tuning strategies for transfer learning in medical image classification. arXiv:2406.10050 (2024).
-
-https://arxiv.org/pdf/1411.1792
-https://arxiv.org/pdf/2509.05490
